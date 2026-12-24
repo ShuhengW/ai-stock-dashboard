@@ -759,8 +759,89 @@ html:has(#positionDetail[open]) { overflow:hidden; }
   #advicePortfolioTable :is(th,td):nth-child(4) { padding-left:8px; }
   .chart-ranges button { width:34px; }
 }
+
+.workspace-sidebar .tabs {min-width:0;overflow-x:auto;scrollbar-width:none}
+@media(min-width:1241px) and (max-width:1380px){.workspace-sidebar .tabs{gap:16px}.workspace-sidebar{gap:22px}}
+#panel-forward {font-size:14px;font-variant-numeric:tabular-nums}
+#panel-forward h2 {font-size:17px;font-weight:630}
+#panel-forward p,#panel-forward small {font-size:13px;color:#5c6e86;line-height:1.7}
+#panel-forward #fvWarning {color:#885715;background:#fffaec;padding:8px 12px;margin-bottom:12px;border-left:3px solid var(--gold)}
+.fv-top {border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,29%);padding-block:18px;gap:var(--chart-gap)}
+.fv-top aside {padding-left:var(--chart-gap);border-left:1px solid var(--line)}
+.fv-top section {min-width:0}
+.fv-head,.fv-split,.fv-progress {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fv-head {min-height:36px}
+#fvLegend {display:flex;gap:10px 22px;flex-wrap:wrap;margin:12px 0;font-size:13px;color:#465970}
+#fvLegend span,.fv-name {display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fv-key {width:10px;height:10px;display:inline-block;background:var(--key);border-radius:2px}
+#fvStart {min-height:234px;background:#f7f9fc;border-block:1px solid #ebeff5;display:grid;align-content:center;gap:26px;padding:22px 0;text-align:center}
+.fv-base {display:grid;color:#5c6e86;font-size:13px}
+.fv-base strong {color:var(--ink);font-size:32px;line-height:1.3;font-weight:620}
+#fvStart ol {display:flex;margin:0;list-style:none;padding:0}
+#fvStart li {flex:1;position:relative;padding-top:18px;font-weight:550;font-size:13px;isolation:isolate}
+#fvStart li:not(:last-child):before {content:"";position:absolute;top:5px;left:50%;width:100%;height:1px;background:#ced8e8;z-index:-1}
+#fvStart li:after {content:"";position:absolute;top:0;left:calc(50% - 5px);width:7px;height:7px;border-radius:50%;border:2px solid #a3b1c6;background:white;box-shadow:0 0 0 5px #f7f9fc}
+#fvStart li.done:after {background:var(--accent);border-color:var(--accent)}
+#fvStart li.done {color:var(--accent)}
+#fvStart time {display:block;margin-top:4px;color:#60718c;font-size:12px;font-weight:400}
+#fvPlot {position:relative;height:260px}
+#fvPlot svg {width:100%;height:100%;display:block;touch-action:pan-y}
+#fvPlot text {font-size:11px;fill:#64758c}
+#fvTip {position:absolute;pointer-events:none;font-size:12px;padding:10px 12px;box-shadow:0 4px 12px #23314a12;background:white;border:1px solid var(--line);border-radius:5px;min-width:148px}
+#fvTip span {display:flex;gap:6px;align-items:center;margin-top:4px}
+#fvTip b {margin-left:auto;font-weight:600}
+#fvState {font-size:12px;color:#2455ae;background:#eff5ff;padding:3px 8px;border-radius:4px}
+.fv-days {font-size:13px;color:#60718c;margin-top:13px}
+.fv-days strong {font-size:28px;font-weight:620;color:var(--ink);margin-right:4px}
+#panel-forward progress {border:0;height:5px;width:100%;border-radius:4px;appearance:none;overflow:hidden;display:block;margin:7px 0 8px;background:#e8edf5;accent-color:var(--accent)}
+#panel-forward progress::-webkit-progress-bar {background:#e8edf5}
+#panel-forward progress::-webkit-progress-value {background:var(--accent)}
+.fv-split {border-top:1px solid var(--line);margin:18px 0 14px;padding-top:15px}
+.fv-split b,.fv-progress b {font-weight:600}
+.fv-progress {font-size:13px;margin:11px 0}
+.fv-progress b {width:46px;text-align:right}
+.fv-strip {flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.fv-strip i {height:15px;background:#e6ebf2;border-radius:2px}
+.fv-strip .won {background:#0a9180}
+.fv-strip .lost {background:#d5973b}
+.fv-stats {margin-top:16px}
+.fv-scroll {margin:10px 0;overflow:auto}
+.fv-stats :is(td,th):not(:first-child) {text-align:right}
+.fv-stats td {font-size:14px;white-space:nowrap}
+.fv-stats tbody tr:first-child {background:#f3f7ff;font-weight:600}
+.fv-stats tbody tr:hover {background:#edf3fa}
+.fv-stats .gain {color:var(--positive)}
+.fv-stats .loss {color:var(--negative)}
+.fv-stats .fv-empty {color:#8493a9}
+.fv-stats details {margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.fv-stats summary {font-size:13px;font-weight:550}
+.fv-stats details p {margin-top:7px}
+@media(max-width:880px){
+ .fv-top {grid-template-columns:minmax(0,1fr);gap:14px}
+ .fv-top aside {padding:10px 0 0;border-left:0;border-top:1px solid var(--line)}
+ .fv-days {margin-top:2px}
+ .fv-days strong {font-size:23px}
+ .fv-split {margin:10px 0;padding-top:10px}
+ #fvPlot {height:220px}
+ #fvStart {min-height:190px;gap:19px}
+ #panel-forward #fvLegend {gap:12px;font-size:12px}
+ #fvLegend span,.fv-name {gap:5px}
+ .fv-key {width:8px;height:8px}
+ .fv-stats :is(th,td) {font-size:12px;padding:10px 6px}
+ .fv-stats :is(th,td):first-child {position:sticky;left:0;background:#f3f6fa}
+ #panel-forward .chart-ranges button {width:auto;padding-inline:11px}
+}
+@media(max-width:480px){
+ #panel-forward .fv-stats :is(th,td) {padding:10px 5px;font-size:12px}
+ #panel-forward .fv-stats :is(th,td):first-child {min-width:65px}
+ #panel-forward small {font-size:12px}
+ #fvStart time {font-size:11px}
+ .fv-base strong {font-size:27px}
+}
 </style></head>
-<body><nav aria-label="投资工作台" class="workspace-sidebar"><div class="workspace-brand"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span><strong>Steven</strong></div><div aria-label="主要页面" class="tabs" role="tablist"><button class="tab" onclick="switchTab('agent')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="9" rx="1" width="7" x="3" y="3"></rect><rect height="5" rx="1" width="7" x="14" y="3"></rect><rect height="9" rx="1" width="7" x="14" y="12"></rect><rect height="5" rx="1" width="7" x="3" y="16"></rect></svg><span>持仓建议</span></button><button class="tab" onclick="switchTab('stocks')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path></svg><span>行情矩阵</span></button><button class="tab" onclick="switchTab('research')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M15 18h-5"></path><path d="M18 14h-8"></path><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"></path><rect height="4" rx="1" width="8" x="10" y="6"></rect></svg><span>新闻与研究</span></button><button class="tab" onclick="switchTab('company')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><span>公司档案</span></button><button class="tab" onclick="switchTab('chain')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="6" rx="1" width="6" x="16" y="16"></rect><rect height="6" rx="1" width="6" x="2" y="16"></rect><rect height="6" rx="1" width="6" x="9" y="2"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg><span>产业链图谱</span></button><button class="tab" onclick="switchTab('risk')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>风险与绩效</span></button><button class="tab" onclick="switchTab('changelog')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg><span>更新记录</span></button></div><details class="source-disclosure"><summary title="数据来源与更新时间"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>数据状态<span aria-label="正常" class="status-dot"></span></summary><section class="source-health" id="sourceHealthPanel"><p data-source="news" data-status="current">新闻：当前可用 · 上次有效数据 2026-12-21 20:36 ET</p><p data-source="fundamentals" data-status="current">基本面：当前可用 · 上次有效数据 2026-12-22 21:06 ET</p><p data-source="social" data-status="current">Stocktwits：当前可用 · 上次有效数据 2026-12-21 20:35 ET</p></section></details></nav><main class="workspace-main" data-design="workspace-v4"><div class="header"><div class="page-identity"><h1 id="workspacePageTitle">持仓建议</h1><div aria-label="模拟组合选择" class="portfolio-switch" role="tablist">
+<body><nav aria-label="投资工作台" class="workspace-sidebar"><div class="workspace-brand"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span><strong>Steven</strong></div><div aria-label="主要页面" class="tabs" role="tablist"><button class="tab" onclick="switchTab('agent')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="9" rx="1" width="7" x="3" y="3"></rect><rect height="5" rx="1" width="7" x="14" y="3"></rect><rect height="9" rx="1" width="7" x="14" y="12"></rect><rect height="5" rx="1" width="7" x="3" y="16"></rect></svg><span>持仓建议</span></button><button class="tab" onclick="switchTab('stocks')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path></svg><span>行情矩阵</span></button><button class="tab" onclick="switchTab('research')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M15 18h-5"></path><path d="M18 14h-8"></path><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"></path><rect height="4" rx="1" width="8" x="10" y="6"></rect></svg><span>新闻与研究</span></button><button class="tab" onclick="switchTab('company')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><span>公司档案</span></button><button class="tab" onclick="switchTab('chain')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="6" rx="1" width="6" x="16" y="16"></rect><rect height="6" rx="1" width="6" x="2" y="16"></rect><rect height="6" rx="1" width="6" x="9" y="2"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg><span>产业链图谱</span></button><button class="tab" onclick="switchTab('risk')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>风险与绩效</span></button><button aria-controls="panel-forward" aria-selected="false" class="tab" onclick="switchTab('forward')" role="tab" type="button">
+<svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg><span>样本外验证</span>
+</button><button class="tab" onclick="switchTab('changelog')" role="tab" type="button"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg><span>更新记录</span></button></div><details class="source-disclosure"><summary title="数据来源与更新时间"><svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>数据状态<span aria-label="正常" class="status-dot"></span></summary><section class="source-health" id="sourceHealthPanel"><p data-source="news" data-status="current">新闻：当前可用 · 上次有效数据 2026-12-21 20:36 ET</p><p data-source="fundamentals" data-status="current">基本面：当前可用 · 上次有效数据 2026-12-22 21:06 ET</p><p data-source="social" data-status="current">Stocktwits：当前可用 · 上次有效数据 2026-12-21 20:35 ET</p></section></details></nav><main class="workspace-main" data-design="workspace-v4"><div class="header"><div class="page-identity"><h1 id="workspacePageTitle">持仓建议</h1><div aria-label="模拟组合选择" class="portfolio-switch" role="tablist">
 <button aria-controls="main-portfolio" aria-selected="true" id="mainPortfolioTab" onclick="showPortfolio('main')" role="tab" type="button">主组合</button>
 <button aria-controls="shadow-portfolio" aria-selected="false" id="shadowPortfolioTab" onclick="showPortfolio('shadow')" role="tab" type="button">影子组合</button>
 <button aria-controls="trial-portfolio" aria-selected="false" id="trialPortfolioTab" onclick="showPortfolio('trial')" role="tab" type="button">选股验证</button>
@@ -1506,6 +1587,59 @@ html:has(#positionDetail[open]) { overflow:hidden; }
 </div>
 </div>
 </div>
+</div>
+</div><div aria-label="样本外验证" class="panel" id="panel-forward" role="tabpanel">
+<p hidden="" id="fvWarning"></p>
+<div hidden="" id="fvContent">
+<div class="fv-top">
+<section>
+<div class="fv-head">
+<h2>走势对比</h2>
+<div aria-label="走势指标" class="chart-ranges" role="group">
+<button aria-pressed="true" data-fv="nav" type="button">净值</button>
+<button aria-pressed="false" data-fv="dd" type="button">回撤</button>
+</div>
+</div>
+<div aria-label="对比图例" id="fvLegend"></div>
+<div id="fvStart">
+<div class="fv-base"><span>共同起始净值</span><strong>100.00</strong></div>
+<ol>
+<li>锁定信号<time>2026-12-24</time></li>
+<li>模拟成交<time>2026-12-28</time></li>
+<li>首次计收益<time>2026-12-29</time></li>
+</ol>
+</div>
+<div hidden="" id="fvPlot">
+<svg aria-label="四组净值走势" role="img" tabindex="0"></svg>
+<div hidden="" id="fvTip"></div>
+</div>
+</section>
+<aside>
+<div class="fv-head"><h2>验证进度</h2><span id="fvState"></span></div>
+<div class="fv-days"><strong id="fvDays"></strong> / 252 个交易日</div>
+<progress aria-label="已计收益日" max="252"></progress>
+<p id="fvNext"></p>
+<div class="fv-split"><b>同时跑赢两只 ETF</b><small>每 21 个交易日</small></div>
+<div id="fvBlocks"></div>
+<p id="fvBlockNote"></p>
+</aside>
+</div>
+<section class="fv-stats">
+<div class="fv-head"><h2>表现对比</h2><small>独立模拟 · 扣除交易成本</small></div>
+<div class="fv-scroll">
+<table aria-label="样本外表现对比">
+<thead><tr><th>方案</th><th>净值</th><th>累计收益</th><th>最大回撤</th><th>日胜率</th><th>日胜 QQQ</th><th>日胜 SMH</th></tr></thead>
+<tbody id="fvRows"></tbody>
+</table>
+</div>
+<p>日胜率为收益大于 0 的天数占比。日胜 QQQ、日胜 SMH 为当日收益严格高于对应 ETF 的天数占比。最大回撤从历史最高净值算起。</p>
+<details>
+<summary>比较范围与通过条件</summary>
+<p>仅比较选股部分，不是主账户的全部资金。新模型在原模型上加入基本面选股、市场宽度和动态风险预算。原模型为登记时冻结的对照策略，不随主组合调仓。</p>
+<p>四组从 100 起算，按复权收盘价计算，买卖每边计 0.10% 成本。信号锁定后在下一交易日收盘模拟成交，再下一交易日计收益。未入账的数据不计为零收益。</p>
+<p>252 个收益日后，新模型累计收益须同时超过 QQQ 和 SMH，最大回撤幅度小于两只 ETF 及原模型，并在 12 个不重叠区间中至少有 7 个同时跑赢两只 ETF。验证结果不自动改变主模型。</p>
+</details>
+</section>
 </div>
 </div><div class="panel" id="panel-changelog">
 <div class="chain-wrap">
@@ -5118,5 +5252,181 @@ if (typeof ResizeObserver !== 'undefined') {
     function restorePortfolio(){showPortfolio(location.hash==='#shadow-portfolio'?'shadow':new URLSearchParams(location.search).get('portfolio'),false);}
     window.addEventListener('popstate',restorePortfolio);restorePortfolio();
     if(location.hash==='#shadow-portfolio'){history.replaceState(null,'',location.pathname+'?portfolio=shadow');window.addEventListener('load',()=>window.scrollTo(0,0));}
-    </script></body>
+    </script><script id="forwardData" type="application/json">{"asOf":"2026-12-24","rows":[]}</script><script>// Only the four registered series are public. The primary simulation is not a data source.
+(() => {
+  const find = id => document.getElementById(id);
+  const data = JSON.parse(find('forwardData').textContent);
+  const title = find('workspacePageTitle');
+  const stamp = document.querySelector('.market-stamp');
+  const original = stamp.innerHTML;
+  const baseSwitch = switchTab;
+  let draw = () => {};
+  switchTab = function(tab) {
+    baseSwitch(tab);
+    if (tab === 'forward') {
+      title.textContent = '样本外验证';
+      stamp.dataset.validation = 'yes';
+      stamp.textContent = data ? '验证截至 ' + data.asOf : '暂无验证数据';
+      draw();
+    } else {
+      if (stamp.dataset.validation === 'yes') {
+        stamp.innerHTML = original;
+        delete stamp.dataset.validation;
+      }
+      if (location.hash === '#forward') history.replaceState(null, '', location.pathname + location.search);
+    }
+  };
+  function warning(text) {
+    find('fvWarning').textContent = text;
+    find('fvWarning').hidden = false;
+  }
+  function init() {
+    if (!data) {
+      warning('暂时无法核实样本外记录，未用历史回测或主组合收益替代。');
+      return;
+    }
+    const names = ['新模型', '原模型', 'QQQ', 'SMH'];
+    const colors = ['#245fea', '#008477', '#bb7016', '#8a55bc'];
+    const mark = i => '<i class="fv-key" style="--key:'+colors[i]+'"></i>';
+    const pct = (v, digits=2) => (v*100).toFixed(digits) + '%';
+    const days = data.rows.length;
+    const blocks = Math.floor(days/21);
+    const tape = [['2026-12-28', 1, 1, 1, 1], ...data.rows];
+    const dates = tape.map(r => r[0]);
+    const components = names.map((name, i) => {
+      const values = tape.map(r => r[i+1]);
+      let peak = 1;
+      const dd = values.map(v => { peak = Math.max(peak, v); return v/peak-1; });
+      const daily = values.slice(1).map((v, j) => v/values[j]-1);
+      const periods = Array.from({length:blocks}, (_, j) => values[(j+1)*21]/values[j*21]-1);
+      return {name, values, daily, periods, dd, drawdown: Math.min(...dd), value:values[days]};
+    });
+    const dual = components.slice(0,2).map(c => c.periods.map((v,j) =>
+      v > Math.max(components[2].periods[j],components[3].periods[j])));
+    const count = s => s.filter(Boolean).length;
+    const lead = (key) => components[0][key] > Math.max(components[2][key],components[3][key]);
+    const passed = lead('value') && lead('drawdown') &&
+      components[0].drawdown > components[1].drawdown && count(dual[0]) >= 7;
+    find('fvContent').hidden = false;
+    if (data.delayed || (days < 252 && typeof adviceMeta !== 'undefined' && data.asOf < adviceMeta.market_data_date)) {
+      warning('最新验证记录尚未核实，当前显示截至 ' + data.asOf + ' 的数据。');
+    }
+    find('fvState').textContent = days === 252 ? (passed ? '通过' : '未通过') : days ? '验证中' : '待计收益';
+    find('fvDays').textContent = days;
+    document.querySelector('#panel-forward progress').value = days;
+    const next = [21,63,126,252].find(n => n > days);
+    find('fvNext').textContent = next ? '距第 ' + next + ' 日复盘还有 ' + (next-days) + ' 个收益日' : '已完成全部观察。';
+    find('fvLegend').innerHTML = names.map((n,i) => '<span>'+mark(i)+n+'</span>').join('');
+    find('fvBlocks').innerHTML = dual.map((wins, i) => '<div class="fv-progress"><span class="fv-name">'+
+      mark(i)+names[i]+'</span><span class="fv-strip">'+Array.from({length:12}, (_, j) => {
+        const label = '第 '+(j+1)+' 段 · '+ (j>=blocks ? '未完成' :
+          dates[21*j+1]+' 至 '+dates[21*j+21]+(wins[j] ? ' 双胜' : ' 未双胜'));
+        return '<i title="'+label+'" class="'+ (j>=blocks ? '' : wins[j] ? 'won' : 'lost')+'"></i>';
+      }).join('')+'</span><b>'+(blocks ? count(wins)+' / '+blocks : '--')+'</b></div>').join('');
+    find('fvBlockNote').textContent = blocks ? '绿：双胜 · 金：未双胜 · 灰：未完成' :
+      '首个区间还差 ' + (21-days) + ' 个收益日，暂不计胜负。';
+    const blank = '<td class="fv-empty">--</td>';
+    const rate = flags => days ? '<td>'+pct(count(flags)/days,1)+'</td>' : blank;
+    const result = v => days ? '<td class="'+(v > 0 ? 'gain' : v < 0 ? 'loss' : '')+'">'+
+      (v > 0 ? '+' : '')+pct(v)+'</td>' : blank;
+    find('fvRows').innerHTML = components.map((c,i) => {
+      const vs = k => k === i ? blank : rate(c.daily.map((v,j) => v > components[k].daily[j]));
+      return '<tr><td><span class="fv-name">'+mark(i)+c.name+'</span></td><td>'+(100*c.value).toFixed(2)+
+        '</td>'+result(c.value-1)+result(c.drawdown)+rate(c.daily.map(v=>v>0))+vs(2)+vs(3)+'</tr>';
+    }).join('');
+    const choices = document.querySelectorAll('#panel-forward [data-fv]');
+    if (!days) {
+      choices[0].parentElement.hidden = true;
+      document.querySelectorAll('#fvStart li').forEach(li =>
+        li.classList.toggle('done',li.querySelector('time').textContent<=data.asOf));
+      return;
+    }
+    find('fvStart').hidden = true;
+    const plot = find('fvPlot');
+    plot.hidden = false;
+    const svg = plot.querySelector('svg');
+    const tip = find('fvTip');
+    let mode = 'nav', focus = days, scale;
+    function hide() {
+      tip.hidden = true;
+      const marker = svg.querySelector('.fv-cursor');
+      if (marker) marker.replaceChildren();
+    }
+    function point(index) {
+      if (!scale) return;
+      focus = Math.max(0,Math.min(days,index));
+      const {width,x,y,series,format} = scale;
+      const pos = x(focus);
+      svg.querySelector('.fv-cursor').innerHTML = '<line x1="'+pos+'" x2="'+pos+'" y1="12" y2="'+
+        (plot.clientHeight-27)+'" stroke="#97abc5" stroke-dasharray="3 3"/>'+
+        series.map((s,i)=>'<circle cx="'+pos+'" cy="'+y(s[focus])+'" r="3.5" fill="'+colors[i]+'" stroke="white"/>').join('');
+      tip.innerHTML = dates[focus]+series.map((s,i)=>'<span>'+mark(i)+names[i]+'<b>'+format(s[focus])+'</b></span>').join('');
+      tip.hidden = false;
+      tip.style.left = Math.max(0,Math.min(width-tip.offsetWidth, pos>width/2 ? pos-tip.offsetWidth-10 : pos+10))+'px';
+      tip.style.top = '12px';
+    }
+    draw = () => {
+      const width = plot.clientWidth, height = plot.clientHeight;
+      if (!width || !height) return;
+      hide();
+      const nav = mode === 'nav';
+      const series = components.map(c => nav ? c.values : c.dd);
+      const format = v => nav ? (v*100).toFixed(2) : pct(v);
+      const lo = Math.min(...series.flat()), hi = Math.max(...series.flat());
+      const space = Math.max(.0002,(hi-lo)*.09);
+      const min = lo-space, max = nav ? hi+space : 0;
+      const left=62, right=width-12, bottom=height-28;
+      const x = j => left+(right-left)*j/days;
+      const y = v => 14+(bottom-14)*(max-v)/(max-min);
+      scale={width,x,y,series,format};
+      svg.setAttribute('aria-label',names.join('、')+(nav ? '净值' : '历史回撤')+'走势');
+      svg.setAttribute('viewBox','0 0 '+width+' '+height);
+      let html = '';
+      for (let i=0;i<=4;i++) {
+        const v = min+(max-min)*i/4;
+        html += '<line x1="'+left+'" x2="'+right+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e2e9f1"/>'+
+          '<text text-anchor="end" x="'+(left-8)+'" y="'+(y(v)+4)+'">'+format(v)+'</text>';
+      }
+      const ticks = Math.min(days,Math.max(1,Math.floor((right-left)/110)));
+      for (let i=0;i<=ticks;i++) {
+        const j = Math.round(days*i/ticks);
+        html += '<text text-anchor="'+(!i?'start':i===ticks?'end':'middle')+'" x="'+x(j)+'" y="'+(height-6)+'">'+dates[j]+'</text>';
+      }
+      for (const i of [3,2,1,0]) {
+        const d = series[i].map((v,j)=>(j?'L':'M')+x(j).toFixed(2)+' '+y(v).toFixed(2)).join(' ');
+        html += '<path d="'+d+'" fill="none" stroke="'+colors[i]+'" stroke-linejoin="round" stroke-width="'+
+          (i ? 1.9 : 2.5)+'" '+(i===1?'stroke-dasharray="6 3"':'')+'/>';
+      }
+      svg.innerHTML = html+'<g class="fv-cursor"></g>';
+    };
+    choices.forEach(b=>b.addEventListener('click',()=>{
+      mode=b.dataset.fv;
+      choices.forEach(c=>c.setAttribute('aria-pressed',String(b===c)));
+      draw();
+    }));
+    svg.addEventListener('pointermove',e=>{
+      if (!scale) return;
+      point(Math.round((e.clientX-svg.getBoundingClientRect().left-scale.x(0))*days/(scale.x(days)-scale.x(0))));
+    });
+    svg.addEventListener('pointerleave', hide);
+    svg.addEventListener('blur', hide);
+    svg.addEventListener('focus', ()=>point(focus));
+    svg.addEventListener('keydown',e=>{
+      if (['ArrowRight','ArrowLeft'].includes(e.key)) {
+        e.preventDefault();
+        point(focus+(e.key==='ArrowRight' ? 1 : -1));
+      } else if (e.key==='Escape') hide();
+    });
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(plot);
+    else window.addEventListener('resize',draw);
+  }
+  init();
+  window.addEventListener('resize', () => {
+    const tab = document.querySelector('.tabs [aria-controls="panel-forward"].active');
+    if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - (tab.parentElement.clientWidth-tab.offsetWidth)/2;
+  });
+  if (location.hash === '#forward') switchTab('forward');
+  window.addEventListener('hashchange',()=>{ if(location.hash==='#forward') switchTab('forward'); });
+})();
+</script></body>
 </html>
